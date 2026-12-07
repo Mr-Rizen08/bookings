@@ -1,10 +1,13 @@
+from uuid import UUID
+
 from fastapi import APIRouter
 
 from dependencies.auth import CurrentMasterDep
 from dependencies.masters import MasterServiceDep
 from schemas.masters import MasterUpdate
-from schemas.time_off import TimeOffRead
+from schemas.time_off import TimeOffRead, TimeOffSchema, TimeOffFilter
 from schemas.working_schema import WorkingHoursSchema
+from services.time_off import TimeOffService
 from services.working_hours import WorkingHoursService
 
 router = APIRouter(
@@ -15,7 +18,7 @@ router = APIRouter(
 
 
 @router.get(
-    "me/bookings"
+    "/me/bookings"
 )
 async def get_my_bookings():
     pass
@@ -62,24 +65,31 @@ async def update_working_hours(
     response_model=list[TimeOffRead]
 )
 async def get_time_off():
-    pass
-
-
+   pass
 
 
 @router.post(
     "/me/time-off"
 )
-async def create_time_off():
-    pass
-
+async def create_time_off(
+        service: TimeOffService,
+        body: TimeOffSchema,
+        master: CurrentMasterDep
+):
+    time = await service.create_time_off(body=body, master_id=master.id)
+    return time
 
 
 @router.delete(
     "/me/time-off/{time_off_id}"
 )
-async def delete_time_off():
-    pass
+async def delete_time_off(
+        service: TimeOffService,
+        time_off_id: UUID,
+        current_master: CurrentMasterDep
+
+):
+    await service.remove_time_off(time_off_id=time_off_id, master_id=current_master.id)
 
 
 @router.get("/me")

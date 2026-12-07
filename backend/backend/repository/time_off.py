@@ -27,8 +27,8 @@ class TimeOffRepository(
         return result.scalars().all()
 
 
-    async def remove(self, time_off_id: UUID):
-        await self.session.delete(time_off_id)
+    async def remove(self, time_off: TimeOff):
+        await self.session.delete(time_off)
         await self.session.flush()
 
     async def get_by_id(self, time_off_id: UUID) -> TimeOff | None:
