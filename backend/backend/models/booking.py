@@ -10,7 +10,10 @@ from backend.models.base import Base
 from backend.models.mixins import IdMixin
 
 class StatusEnum(str, Enum):
-    ...
+    pending = "pending"
+    confirmed = "confirmed"
+    cancelled = "cancelled"
+    completed = "completed"
 
 
 class Booking(IdMixin, Base):

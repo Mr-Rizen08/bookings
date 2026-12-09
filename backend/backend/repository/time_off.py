@@ -1,3 +1,4 @@
+from datetime import datetime
 from uuid import UUID
 
 from sqlalchemy import select
@@ -35,3 +36,16 @@ class TimeOffRepository(
         stmt = select(TimeOff).where(TimeOff.id == time_off_id)
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
+
+    async def has_time_off_overlap(
+            self,
+            master_id: UUID,
+            starts_at: datetime,
+            ends_at: datetime,
+    ) -> bool:
+        stmt = select(TimeOff).where(
+            TimeOff.master_id == master_id,
+            TimeOff.starts_at > starts_at,
+            TimeOff.starts_at < ends_at,
+        )
+        return bool(await self.session.scalar(select(stmt.exists())))

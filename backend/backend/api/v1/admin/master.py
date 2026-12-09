@@ -38,5 +38,5 @@ async def update_master(
         body: MasterUpdate,
         service: MasterServiceDep
 ):
-    await service.update(master_id, body)
+    await service.master_update(master_id, body)
 
