@@ -94,3 +94,19 @@ class BookingService:
         await self.session.commit()
 
         return booking
+
+    async def service_activate(self, booking_id: UUID):
+        booking = await self.booking_repo.get_bookings_id(booking_id)
+        if not booking:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Booking not found")
+        booking.status = "confirmed"
+
+    async def service_cancel(
+            self,
+            booking_id: UUID,
+
+    ):
+        booking = await self.booking_repo.get_bookings_id(booking_id)
+        if not booking:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Booking not found")
+        booking.status = "cancelled"
